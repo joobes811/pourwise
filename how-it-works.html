@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark light">
+<meta name="description" content="How Pourwise estimates blood alcohol: the formula, what it takes into account, why it shows a range, and the research behind it.">
+<link rel="icon" href="./icons/favicon-32.png" sizes="32x32" type="image/png">
+<title>How Pourwise estimates your blood alcohol</title>
+<style>
+  /* Pourwise's own colours (src/ui/theme.css): night first, day when the phone is set to light. */
+  :root {
+    --bg: #0b151b;
+    --surface: #13222a;
+    --ink: #e5edef;
+    --muted: #8ea1a9;
+    --line: #24363f;
+    --link: #6fb6d8;
+  }
+  @media (prefers-color-scheme: light) {
+    :root {
+      --bg: #ede5d5;
+      --surface: #faf6ed;
+      --ink: #14232b;
+      --muted: #5d6560;
+      --line: #dbd1bd;
+      --link: #2b6e8f;
+    }
+  }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font: 16px/1.55 system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  }
+  main {
+    max-width: 640px;
+    margin: 0 auto;
+    padding: 32px 16px 56px;
+  }
+  h1 {
+    margin: 0 0 4px;
+    font-size: 30px;
+    line-height: 1.15;
+  }
+  h2 {
+    margin: 32px 0 8px;
+    font-size: 19px;
+  }
+  .date {
+    margin: 0 0 20px;
+    color: var(--muted);
+  }
+  .short {
+    margin: 0;
+    padding: 14px 16px;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: var(--surface);
+  }
+  ul {
+    padding-left: 22px;
+  }
+  li {
+    margin: 6px 0;
+  }
+  a {
+    color: var(--link);
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 15px;
+  }
+  th,
+  td {
+    padding: 7px 8px 7px 0;
+    border-bottom: 1px solid var(--line);
+    text-align: left;
+    vertical-align: top;
+  }
+  th {
+    color: var(--muted);
+    font-weight: 600;
+  }
+  .refs li {
+    margin: 10px 0;
+  }
+</style>
+</head>
+<body>
+<main>
+  <h1>How Pourwise estimates your blood alcohol</h1>
+  <p class="date">Last updated 19 December 2026</p>
+  <p class="short">
+    <strong>The short version:</strong> Pourwise uses the Widmark formula (Widmark, 1932), the method forensic
+    scientists have used for nearly a century, adjusted for your body, what you've eaten and when you drank. It shows a middle estimate and
+    a likely range, because real bodies vary. It's an estimate, not a measurement, and it must never be used to decide
+    whether you're OK to drive.
+  </p>
+
+  <h2>What the numbers mean</h2>
+  <p>
+    Blood alcohol (BAC) is grams of alcohol per 100 mL of blood. 0.05 means 0.05 g per 100 mL, the same as
+    50 mg per 100 mL.
+  </p>
+
+  <h2>What it takes into account</h2>
+  <ul>
+    <li>
+      <strong>Your body.</strong> Alcohol spreads through the water in your body, so the same drink raises blood
+      alcohol more in a smaller body. Pourwise works out your body water from your height, weight and sex, using
+      equations measured in 529 adults (Seidl and others, 2000). They're more accurate than the fixed figures
+      Widmark used.
+    </li>
+    <li>
+      <strong>How much alcohol.</strong> Each drink is counted in standard drinks. An Australian standard drink is
+      10 g of alcohol; other countries' sizes are converted. From a volume and strength:
+      ml × % ÷ 100 × 0.789 (the density of alcohol) ÷ 10.
+    </li>
+    <li>
+      <strong>When you drank.</strong> The model runs minute by minute, so drinks spread over a night add up
+      differently from drinks close together. A drink you sipped slowly is spread across the time it took, and a
+      drink you didn't finish counts for the part you had.
+    </li>
+    <li>
+      <strong>Food.</strong> Alcohol reaches your blood fastest on an empty stomach. A snack slows drinks from
+      15 minutes before it to 90 minutes after; a meal slows them more, from 30 minutes before to 3 hours after. Food also means a little less of the alcohol
+      reaches your blood: 5% less with a snack, 12% with a meal. In one study, the same dose drunk after breakfast peaked about a third
+      lower than on an empty stomach (Jones and Jönsson, 1994).
+    </li>
+    <li>
+      <strong>Clearing it.</strong> Your liver clears alcohol at a fairly steady rate, whatever you do. Pourwise uses
+      0.015 an hour for the middle estimate, a good average for moderate drinkers (Jones, 2010). Water, coffee and
+      sleep don't speed it up.
+    </li>
+  </ul>
+
+  <h2>Why it shows a range</h2>
+  <p>
+    People differ. The fastest and slowest healthy rates of clearing alcohol differ more than threefold, from about
+    0.010 to 0.035 an hour (Jones, 2010), and body water varies too. So Pourwise runs the same night three times:
+  </p>
+  <table>
+    <thead>
+      <tr><th>Estimate</th><th>Body water</th><th>Clears per hour</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Low end</td><td>10% more</td><td>0.019</td></tr>
+      <tr><td>Middle</td><td>As calculated</td><td>0.015</td></tr>
+      <tr><td>High end</td><td>10% less</td><td>0.011</td></tr>
+    </tbody>
+  </table>
+  <p>
+    The big number is the middle; the likely range under it is the low and high ends. "Clear by" is when the middle
+    estimate reaches zero, and "allow until" is when the high end does.
+  </p>
+
+  <h2>The zones</h2>
+  <table>
+    <thead>
+      <tr><th>Zone</th><th>Blood alcohol</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Merry</td><td>Under 0.05</td></tr>
+      <tr><td>Buzzed</td><td>0.05 to 0.08</td></tr>
+      <tr><td>Drunk</td><td>0.08 to 0.15</td></tr>
+      <tr><td>Heavy</td><td>0.15 to 0.20</td></tr>
+      <tr><td>Danger</td><td>0.20 and over</td></tr>
+    </tbody>
+  </table>
+  <p>
+    At 0.20 and over, Pourwise shows the danger panel with the signs of alcohol poisoning, whatever else it has
+    learnt about you.
+  </p>
+
+  <h2>Your week</h2>
+  <p>
+    The 8-week chart shows your country's weekly guideline where there is one clear figure. In Australia that's no
+    more than 10 standard drinks a week and no more than 4 on any one day (NHMRC, 2020).
+  </p>
+
+  <h2>Feel checks</h2>
+  <p>
+    Every third drink, Pourwise asks how you feel. Once it has a couple of answers from above 0.03, it shifts the
+    zones and colours to match how alcohol affects you: it can treat you as up to 40% more affected than the estimate
+    says, or 10% less. The BAC number itself never changes, and neither does danger: the danger panel is about your
+    actual level, so it always starts at 0.20, whatever the feel checks say. Feeling fine
+    after a few drinks is often tolerance: it hides the effects without lowering your blood alcohol. That's why the
+    zones can only move a little later.
+  </p>
+
+  <h2>What it can't know</h2>
+  <ul>
+    <li>Tolerance. Regular drinkers often clear alcohol faster, but also feel it less than their blood alcohol says.</li>
+    <li>Medication, illness, tiredness, and your liver's health.</li>
+    <li>Exactly how strong a drink was, how big a pour was, or a drink you didn't log.</li>
+    <li>Food you didn't log. A meal you forgot makes the estimate run high.</li>
+  </ul>
+  <p>
+    Real levels can sit 30% either side of the estimate. Pourwise is a pacing tool, not a breathalyser or medical
+    advice. Never use it to decide whether you're OK to drive, including the next morning.
+  </p>
+
+  <h2>References</h2>
+  <ol class="refs">
+    <li>
+      Widmark EMP. <em>Die theoretischen Grundlagen und die praktische Verwendbarkeit der gerichtlich-medizinischen
+      Alkoholbestimmung</em> [The theoretical foundations and practical use of forensic alcohol testing]. 1932.
+    </li>
+    <li>
+      Seidl S, Jensen U, Alt A. The calculation of blood ethanol concentrations in males and females.
+      <em>International Journal of Legal Medicine</em> 2000; 114: 71–77.
+      <a href="https://doi.org/10.1007/s004140000154">doi:10.1007/s004140000154</a>
+    </li>
+    <li>
+      Jones AW. Evidence-based survey of the elimination rates of ethanol from blood with applications in forensic
+      casework. <em>Forensic Science International</em> 2010; 200: 1–20.
+      <a href="https://doi.org/10.1016/j.forsciint.2010.02.021">doi:10.1016/j.forsciint.2010.02.021</a>
+    </li>
+    <li>
+      Jones AW, Jönsson KA. Food-induced lowering of blood-ethanol profiles and increased rate of elimination
+      immediately after a meal. <em>Journal of Forensic Sciences</em> 1994; 39: 1084–1093.
+      <a href="https://pubmed.ncbi.nlm.nih.gov/8064267/">PubMed 8064267</a>
+    </li>
+    <li>
+      National Health and Medical Research Council. <em>Australian guidelines to reduce health risks from drinking
+      alcohol</em>. Canberra: NHMRC, 2020. <a href="https://www.nhmrc.gov.au/health-advice/alcohol">nhmrc.gov.au</a>
+    </li>
+  </ol>
+</main>
+</body>
+</html>
